@@ -19,7 +19,6 @@
   "topContact": "Contact",
   "topLang": "Language",
   "mailLbl": "Email",
-  "telLbl": "Phone",
   "heroTitle": "Hello,<br>I'm Hasan.",
   "heroIntro": "I'm {age} years old. I'm into electronics, mechanics, and technology. I love fixing things, designing them, and contributing to open-source projects.",
   "chipsLabel": "My interests",
@@ -33,8 +32,6 @@
   "aboutTitle": "A little about me",
   "schoolKinderSub": "Kindergarten, primary and middle school",
   "highSub": "Currently in high school",
-  "bdayDate": "July 25, 2010",
-  "bdayToday": "It's my birthday today!",
   "story1": "When I was little, I apparently spent a whole day trying to fix an alarm clock. Whether I actually managed it, I can't remember.",
   "story2": "In primary school I was class president. One day, when our teacher had to step out of the classroom, she sat me down at the computer. I didn't even know how to scroll with a trackpad.",
   "journeyTitle": "My journey",
@@ -78,11 +75,6 @@
   "musicRetry": "Will try again shortly",
   "nowPlaying": "Now playing",
   "agoNow": "just now",
-  "bdayNext": {
-    "_plural": "days",
-    "one": "{days} day until my {ord} birthday",
-    "other": "{days} days until my {ord} birthday"
-  },
   "sleepFmt": "{h} h {m} min",
   "extra": "{km} km · {kcal} kcal · goal {goal} steps",
   "agoMin": "{n} min ago",
@@ -91,5 +83,6 @@
     "_plural": "n",
     "one": "{n} day ago",
     "other": "{n} days ago"
-  }
+  },
+  "contribTitle": "My translations"
 }
