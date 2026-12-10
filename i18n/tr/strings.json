@@ -16,7 +16,6 @@
   "topContact": "İletişim",
   "topLang": "Dil",
   "mailLbl": "E-posta",
-  "telLbl": "Telefon",
   "heroTitle": "Merhaba,<br>ben Hasan.",
   "heroIntro": "{age} yaşındayım. Elektronik, mekanik ve teknolojiyle aram iyi. Bir şeyleri tamir etmeyi, tasarlamayı ve açık kaynak projelere katkı vermeyi seviyorum.",
   "chipsLabel": "İlgi alanlarım",
@@ -30,8 +29,6 @@
   "aboutTitle": "Biraz benden",
   "schoolKinderSub": "Anaokulu, ilkokul ve ortaokul",
   "highSub": "Şu an lisede okuyorum",
-  "bdayDate": "25 Temmuz 2010",
-  "bdayToday": "Bugün doğum günüm!",
   "story1": "Küçükken bir gün boyunca bir çalar saati tamir etmeye çalışmışım. Tamir edebildim mi, hatırlamıyorum.",
   "story2": "İlkokulda sınıf başkanıydım. Bir gün öğretmenimiz sınıftan çıkmak zorunda kalınca beni bilgisayarın başına geçirdi. Trackpad'den kaydırma yapmayı bile bilmiyordum.",
   "journeyTitle": "Yolculuğum",
@@ -75,10 +72,6 @@
   "musicRetry": "Biraz sonra tekrar denenecek",
   "nowPlaying": "Şu an çalıyor",
   "agoNow": "az önce",
-  "bdayNext": {
-    "_plural": "days",
-    "other": "{ord} yaş günüme {days} gün kaldı"
-  },
   "sleepFmt": "{h} sa {m} dk",
   "extra": "{km} km · {kcal} kcal · hedef {goal} adım",
   "agoMin": "{n} dk önce",
@@ -86,5 +79,6 @@
   "agoDay": {
     "_plural": "n",
     "other": "{n} gün önce"
-  }
+  },
+  "contribTitle": "Yaptığım çeviriler"
 }
