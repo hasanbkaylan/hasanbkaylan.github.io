@@ -694,6 +694,9 @@
     }
     .pill md-icon {
       position: relative;
+      display: inline-flex;
+      transform-origin: center;
+      will-change: transform;
       font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
       transition: color 200ms var(--md-sys-motion-easing-emphasized),
                   font-variation-settings 300ms var(--md-sys-motion-easing-emphasized);
@@ -705,6 +708,54 @@
       font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 25, 'opsz' 24;
     }
     .nav-item.active .lbl { font-weight: 700; }
+
+    /* Her sekme simgesine özgü MD3 Expressive animasyonları */
+    .nav-item.active:nth-child(1) .pill md-icon,
+    .nav-item.pop:nth-child(1) .pill md-icon { animation: navHomeAnim 520ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .nav-item.active:nth-child(2) .pill md-icon,
+    .nav-item.pop:nth-child(2) .pill md-icon { animation: navPersonAnim 540ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .nav-item.active:nth-child(3) .pill md-icon,
+    .nav-item.pop:nth-child(3) .pill md-icon { animation: navRouteAnim 560ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .nav-item.active:nth-child(4) .pill md-icon,
+    .nav-item.pop:nth-child(4) .pill md-icon { animation: navPhotoAnim 540ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .nav-item.active:nth-child(5) .pill md-icon,
+    .nav-item.pop:nth-child(5) .pill md-icon { animation: navBoltAnim 500ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+    @keyframes navHomeAnim {
+      0%   { transform: scale(1) translateY(0); }
+      22%  { transform: scale(1.16, 0.86) translateY(2px); }
+      52%  { transform: scale(0.94, 1.12) translateY(-3px); }
+      78%  { transform: scale(1.04, 0.98) translateY(0.5px); }
+      100% { transform: scale(1) translateY(0); }
+    }
+    @keyframes navPersonAnim {
+      0%   { transform: scale(1) rotate(0deg); }
+      28%  { transform: scale(1.16) rotate(-12deg) translateY(-1px); }
+      60%  { transform: scale(1.10) rotate(10deg) translateY(-1.5px); }
+      84%  { transform: scale(1.03) rotate(-4deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    @keyframes navRouteAnim {
+      0%   { transform: translate(0, 0) rotate(0deg) scale(1); }
+      28%  { transform: translate(-3px, 1px) rotate(-14deg) scale(1.14); }
+      60%  { transform: translate(3px, -2px) rotate(12deg) scale(1.16); }
+      84%  { transform: translate(-1px, 0) rotate(-4deg) scale(1.04); }
+      100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+    }
+    @keyframes navPhotoAnim {
+      0%   { transform: translateY(0) rotate(0deg) scale(1); }
+      30%  { transform: translateY(-2px) rotate(-14deg) scale(1.18); }
+      64%  { transform: translateY(-1px) rotate(8deg) scale(1.08); }
+      86%  { transform: translateY(0) rotate(-3deg) scale(1.02); }
+      100% { transform: translateY(0) rotate(0deg) scale(1); }
+    }
+    @keyframes navBoltAnim {
+      0%   { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 0 transparent); }
+      26%  { transform: scale(1.26) rotate(-12deg); filter: drop-shadow(0 0 6px currentColor); }
+      54%  { transform: scale(0.92) rotate(8deg); filter: drop-shadow(0 0 2px currentColor); }
+      78%  { transform: scale(1.12) rotate(-3deg); filter: drop-shadow(0 0 3px currentColor); }
+      100% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 0 transparent); }
+    }
 
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; transition: none !important; }
@@ -1093,7 +1144,7 @@
           </button>
           <button type="button" class="app-tile" data-app="vivi">
             <md-ripple></md-ripple>
-            <span class="app-ic"><img src="https://www.openapk.net/images/icons/vivi-apk-for-android.png" alt="VIVI Music" draggable="false" loading="lazy"></span>
+            <span class="app-ic"><img src="https://img.utdstc.com/icon/63a/c9a/63ac9a8a064446d2a6c02103da6bc7301907f93f041c7153b2565055fadc906a:600" alt="VIVI Music" draggable="false" loading="lazy"></span>
             <span class="app-name ellipsis">VIVI Music</span>
             <md-focus-ring></md-focus-ring>
           </button>
@@ -1388,8 +1439,19 @@
       setActive(computeActive());
     }, reduceMotion ? 50 : 900);
   }
+  function triggerNavPop(btn) {
+    if (reduceMotion) return;
+    btn.classList.remove('pop');
+    void btn.offsetWidth;
+    btn.classList.add('pop');
+  }
   navItems.forEach((b, i) => {
-    b.addEventListener('click', () => goTo(i));
+    b.addEventListener('click', () => {
+      triggerNavPop(b);
+      goTo(i);
+    });
+    const ic = b.querySelector('md-icon');
+    if (ic) ic.addEventListener('animationend', () => b.classList.remove('pop'));
   });
   $('startBtn').addEventListener('click', () => goTo(1));
   $('musicBtn').addEventListener('click', () => goTo(4));
@@ -1512,7 +1574,7 @@
     },
     vivi: {
       name: 'VIVI Music',
-      icon: 'https://www.openapk.net/images/icons/vivi-apk-for-android.png',
+      icon: 'https://img.utdstc.com/icon/63a/c9a/63ac9a8a064446d2a6c02103da6bc7301907f93f041c7153b2565055fadc906a:600',
       repo: 'https://github.com/vivizzz007/vivi-music',
       descKey: 'app_vivi'
     },
