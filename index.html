@@ -543,6 +543,8 @@
     .app-ic img {
       width: 100%;
       height: 100%;
+      max-width: 100%;
+      max-height: 100%;
       object-fit: contain;
       border-radius: 9px;
       display: block;
@@ -908,11 +910,6 @@
         <div slot="headline">Telegram</div>
         <div slot="supporting-text">@hbkaylan</div>
       </md-menu-item>
-      <md-menu-item href="tel:+905518912600">
-        <md-icon slot="start">call</md-icon>
-        <div slot="headline" data-i18n="telLbl">Telefon</div>
-        <div slot="supporting-text">+90 551 891 26 00</div>
-      </md-menu-item>
     </md-menu>
 
     <md-menu id="langMenu" anchor="langBtn" positioning="popover" anchor-corner="end-end" menu-corner="start-end" y-offset="8">
@@ -977,12 +974,6 @@
             <md-icon slot="start">school</md-icon>
             <div slot="headline">Mehmet Serttaş Anadolu Lisesi</div>
             <div slot="supporting-text" data-i18n="highSub">Şu an lisede okuyorum</div>
-          </md-list-item>
-          <md-divider inset></md-divider>
-          <md-list-item>
-            <md-icon slot="start">cake</md-icon>
-            <div slot="headline" data-i18n="bdayDate">25 Temmuz 2010</div>
-            <div slot="supporting-text" id="bday">Doğum günüm</div>
           </md-list-item>
         </md-list>
       </div>
@@ -1116,7 +1107,7 @@
       <div class="card contrib">
         <div class="card-head">
           <md-icon>translate</md-icon>
-          <span class="md-typescale-title-medium grow" data-i18n="contribTitle">Açık kaynak çeviriler</span>
+          <span class="md-typescale-title-medium grow" data-i18n="contribTitle">Yaptığım çeviriler</span>
           <span class="contrib-tag md-typescale-label-medium" data-i18n="contribTag">Türkçe (tr)</span>
         </div>
         <div class="apps-row" id="appsGrid">
@@ -1134,7 +1125,7 @@
           </button>
           <button type="button" class="app-tile" data-app="essentials">
             <md-ripple></md-ripple>
-            <span class="app-ic"><img src="https://raw.githubusercontent.com/sameerasw/essentials/main/fastlane/metadata/android/en-US/images/icon.png" alt="Essentials" draggable="false" loading="lazy"></span>
+            <span class="app-ic"><img src="https://sameerasw.com/assets/img/project-logos/essentials-logo.svg" alt="Essentials" draggable="false" loading="lazy"></span>
             <span class="app-name ellipsis">Essentials</span>
             <md-focus-ring></md-focus-ring>
           </button>
@@ -1196,7 +1187,7 @@
 <!-- Çeviri uygulaması detay penceresi -->
 <md-dialog id="appDialog">
   <div slot="headline" class="dlg-head">
-    <span class="app-ic"><img id="dlgImg" alt="" draggable="false"></span>
+    <span class="app-ic" id="dlgIconBox"><img id="dlgImg" alt="" draggable="false"><md-icon id="dlgFallbackIcon" hidden>apps</md-icon></span>
     <div class="dlg-meta">
       <span id="dlgName" class="md-typescale-title-large ellipsis"></span>
       <span class="contrib-tag md-typescale-label-medium" data-i18n="contribTag">Türkçe (tr)</span>
@@ -1272,7 +1263,7 @@
       sleepFmt: '{h} sa {m} dk',
       syncNow: 'az önce',
       sync30: '30 sn önce',
-      contribTitle: 'Açık kaynak çeviriler',
+      contribTitle: 'Yaptığım çeviriler',
       contribTag: 'Türkçe (tr)',
       contribClose: 'Kapat',
       contribOpen: "GitHub'da aç",
@@ -1289,7 +1280,7 @@
       sleepFmt: '{h}h {m}m',
       syncNow: 'just now',
       sync30: '30s ago',
-      contribTitle: 'Open-source translations',
+      contribTitle: 'My translations',
       contribTag: 'Turkish (tr)',
       contribClose: 'Close',
       contribOpen: 'Open on GitHub',
@@ -1306,7 +1297,7 @@
       sleepFmt: '{h} Std. {m} Min.',
       syncNow: 'gerade eben',
       sync30: 'vor 30 Sek.',
-      contribTitle: 'Open-Source-Übersetzungen',
+      contribTitle: 'Meine Übersetzungen',
       contribTag: 'Türkisch (tr)',
       contribClose: 'Schließen',
       contribOpen: 'Auf GitHub öffnen',
@@ -1404,26 +1395,14 @@
     } catch (e) { return null; } finally { clearTimeout(timer); }
   }
 
-  /* ---------- Yaş ve doğum günü sayacı ---------- */
-  const BIRTH = { y: 2010, m: 6, d: 25 };
+  /* ---------- Yaş ve yıl ---------- */
+  const BIRTH_YEAR = 2010;
   function updateAge() {
     const now = new Date();
-    let age = now.getFullYear() - BIRTH.y;
-    const had = now.getMonth() > BIRTH.m || (now.getMonth() === BIRTH.m && now.getDate() >= BIRTH.d);
-    if (!had) age--;
-    ctx.age = age;
-    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    let next = new Date(now.getFullYear(), BIRTH.m, BIRTH.d);
-    if (next < today) next = new Date(now.getFullYear() + 1, BIRTH.m, BIRTH.d);
-    const days = Math.round((next - today) / 86400000);
-    const bdayTxt = days === 0
-      ? tx('bdayToday')
-      : tx('bdayNext', { n: next.getFullYear() - BIRTH.y, days });
-    if (bdayTxt) $('bday').textContent = bdayTxt;
+    ctx.age = now.getFullYear() - BIRTH_YEAR;
     $('year').textContent = now.getFullYear();
   }
   updateAge();
-  langHooks.push(updateAge);
 
   /* ---------- Bölümler ve gezinme ---------- */
   const scroller = $('scroller');
@@ -1576,7 +1555,7 @@
     },
     essentials: {
       name: 'Essentials',
-      icon: 'https://raw.githubusercontent.com/sameerasw/essentials/main/fastlane/metadata/android/en-US/images/icon.png',
+      icon: 'https://sameerasw.com/assets/img/project-logos/essentials-logo.svg',
       repo: 'https://github.com/sameerasw/essentials',
       descKey: 'app_essentials'
     },
@@ -1613,10 +1592,17 @@
 
   const appDialog = $('appDialog');
   let activeAppId = null;
+  $('dlgImg').addEventListener('error', () => {
+    $('dlgImg').hidden = true;
+    $('dlgFallbackIcon').hidden = false;
+  });
+
   function fillAppDialog(id) {
     const app = APPS[id];
     if (!app) return;
     activeAppId = id;
+    $('dlgImg').hidden = false;
+    $('dlgFallbackIcon').hidden = true;
     $('dlgImg').src = app.icon;
     $('dlgImg').alt = app.name;
     $('dlgName').textContent = app.name;
@@ -1748,9 +1734,8 @@
   setInterval(tickHealth, 1000);
   langHooks.push(() => { shownSteps = -1; showSleep(); tickHealth(); renderSync(); });
 
-  /* ---------- Last.fm + iTunes 30 sn önizleme ---------- */
-  const LASTFM = { user: 'hasanbkaylan', key: '42256b45c944fd85183c852cf6a1bed9' };
-  const PLACEHOLDER = '2a96cbd8b46e442fc41c2b86b821562f';
+  /* ---------- ListenBrainz + iTunes 30 sn önizleme ---------- */
+  const LISTENBRAINZ_USER = 'hasanbkaylan';
   const APPLE_URL = /^https:\/\/[a-z0-9.-]+\.(apple\.com|mzstatic\.com)\//i;
 
   const audio = new Audio();
@@ -1900,30 +1885,54 @@
     prevRing.value = Math.min(1, audio.currentTime / (audio.duration || 30));
   });
 
+  $('art').addEventListener('error', () => {
+    $('art').hidden = true;
+    $('artIcon').hidden = false;
+  });
+
   async function loadMusic() {
     try {
-      const q = new URLSearchParams({
-        method: 'user.getrecenttracks', user: LASTFM.user, api_key: LASTFM.key, format: 'json', limit: '1'
-      });
-      const res = await fetch('https://ws.audioscrobbler.com/2.0/?' + q, { cache: 'no-store' });
-      const json = await res.json();
-      if (json.error) throw new Error(json.message);
-      let t = json.recenttracks && json.recenttracks.track;
-      if (Array.isArray(t)) t = t[0];
-      if (!t) { setTrack(() => ({ name: tx('noSongs'), artist: '', status: '', playing: false })); return; }
-      const playing = !!(t['@attr'] && t['@attr'].nowplaying === 'true');
-      const artist = (t.artist && (t.artist['#text'] || t.artist.name)) || '';
-      const imgs = t.image || [];
-      const big = (imgs.find(i => i.size === 'extralarge') || imgs[imgs.length - 1] || {})['#text'];
-      const lfmArt = big && big.startsWith('https://') && !big.includes(PLACEHOLDER) ? big : '';
+      const base = `https://api.listenbrainz.org/1/user/${encodeURIComponent(LISTENBRAINZ_USER)}`;
+      const [nowRes, recentRes] = await Promise.all([
+        fetch(`${base}/playing-now`, { cache: 'no-store' }).catch(() => null),
+        fetch(`${base}/listens?count=1`, { cache: 'no-store' })
+      ]);
+      let listen = null, playing = false;
+      if (nowRes && nowRes.ok) {
+        const nowJson = await nowRes.json();
+        const nowListens = nowJson && nowJson.payload && nowJson.payload.listens;
+        if (Array.isArray(nowListens) && nowListens.length > 0) {
+          listen = nowListens[0];
+          playing = true;
+        }
+      }
+      if (!listen) {
+        if (!recentRes.ok) throw new Error('ListenBrainz HTTP ' + recentRes.status);
+        const recentJson = await recentRes.json();
+        const recentListens = recentJson && recentJson.payload && recentJson.payload.listens;
+        if (Array.isArray(recentListens) && recentListens.length > 0) {
+          listen = recentListens[0];
+        }
+      }
+      if (!listen || !listen.track_metadata) {
+        setTrack(() => ({ name: tx('noSongs'), artist: '', status: '', playing: false }));
+        return;
+      }
+      const meta = listen.track_metadata;
+      const name = meta.track_name || '';
+      const artist = meta.artist_name || '';
+      const releaseMbid =
+        (meta.mbid_mapping && meta.mbid_mapping.release_mbid) ||
+        (meta.additional_info && meta.additional_info.release_mbid) || '';
+      const caaArt = releaseMbid ? `https://coverartarchive.org/release/${encodeURIComponent(releaseMbid)}/front-250` : '';
       setTrack(() => ({
-        name: t.name,
+        name,
         artist,
-        status: playing ? tx('nowPlaying') : (t.date ? ago(t.date.uts) : ''),
+        status: playing ? tx('nowPlaying') : (listen.listened_at ? ago(listen.listened_at) : ''),
         playing,
-        art: artOf(previewCache.get(artist + '|' + t.name)) || lfmArt
+        art: artOf(previewCache.get(artist + '|' + name)) || caaArt
       }));
-      attachPreview(t.name, artist);
+      attachPreview(name, artist);
     } catch (err) {
       setTrack(() => ({ name: tx('musicFail'), artist: tx('musicRetry'), status: '', playing: false }));
     } finally {
