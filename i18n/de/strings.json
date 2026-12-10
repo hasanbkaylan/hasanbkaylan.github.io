@@ -16,7 +16,6 @@
   "topContact": "Kontakt",
   "topLang": "Sprache",
   "mailLbl": "E-Mail",
-  "telLbl": "Telefon",
   "heroTitle": "Hallo,<br>ich bin Hasan.",
   "heroIntro": "Ich bin {age} Jahre alt und begeistere mich für Elektronik, Mechanik und Technik. Ich repariere und gestalte gern Dinge und trage zu Open-Source-Projekten bei.",
   "chipsLabel": "Meine Interessen",
@@ -30,8 +29,6 @@
   "aboutTitle": "Ein wenig über mich",
   "schoolKinderSub": "Kindergarten, Grundschule und Mittelstufe",
   "highSub": "Ich besuche derzeit das Gymnasium",
-  "bdayDate": "25. Juli 2010",
-  "bdayToday": "Heute habe ich Geburtstag!",
   "story1": "Als Kind habe ich angeblich einen ganzen Tag lang versucht, einen Wecker zu reparieren. Ob es mir gelungen ist, weiß ich nicht mehr.",
   "story2": "In der Grundschule war ich Klassensprecher. Als unsere Lehrkraft eines Tages den Raum verlassen musste, setzte sie mich an den Computer. Ich wusste nicht einmal, wie man mit dem Trackpad scrollt.",
   "journeyTitle": "Mein Weg",
@@ -75,11 +72,6 @@
   "musicRetry": "Gleich wird es erneut versucht",
   "nowPlaying": "Läuft gerade",
   "agoNow": "gerade eben",
-  "bdayNext": {
-    "_plural": "days",
-    "one": "Noch {days} Tag bis zu meinem {ord} Geburtstag",
-    "other": "Noch {days} Tage bis zu meinem {ord} Geburtstag"
-  },
   "sleepFmt": "{h} Std. {m} Min.",
   "extra": "{km} km · {kcal} kcal · Ziel: {goal} Schritte",
   "agoMin": "vor {n} Min.",
@@ -88,5 +80,6 @@
     "_plural": "n",
     "one": "vor {n} Tag",
     "other": "vor {n} Tagen"
-  }
+  },
+  "contribTitle": "Meine Übersetzungen"
 }
